@@ -10,6 +10,8 @@
     "backend": "node server/index.mjs",
     "dev:all": "node server/dev-all.mjs",
     "test:backend": "node --test server/*.test.mjs",
+    "test:contracts": "node --test scripts/agent-commerce.test.mjs",
+    "compile:commerce": "node scripts/compile-agent-commerce.mjs",
     "compile:injective": "node scripts/deploy-agent-skill-market.mjs --compile-only",
     "deploy:injective": "node scripts/deploy-agent-skill-market.mjs",
     "verify:injective": "node scripts/verify-agent-skill-market.mjs"
@@ -77,6 +79,7 @@
   "devDependencies": {
     "@tailwindcss/vite": "4.1.12",
     "@vitejs/plugin-react": "4.7.0",
+    "ganache": "^7.9.2",
     "solc": "^0.8.36",
     "tailwindcss": "4.1.12",
     "typescript": "5.6",

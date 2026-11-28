@@ -15,3 +15,6 @@ __pycache__/
 
 # 硬件固件构建产物（3MB，改由 Release/LFS 分发，见 frontends/hardware/README.md）
 *.bin
+
+# 监督训练姿态模型（~40MB，不提交 Git，部署时按 services/supervised-training/README.md 校验 SHA-256 后上传）
+services/supervised-training/models/

@@ -68,6 +68,16 @@ class TrainingSession:
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 2 * 1024 * 1024
 
+
+@app.after_request
+def add_cors_headers(response):
+    # 允许 Demo Day 大屏前端(frontends/fitness-screen,独立端口)跨域调用会话接口;
+    # 服务本身仍只监听 127.0.0.1,不扩大公网暴露面。
+    response.headers["Access-Control-Allow-Origin"] = "*"
+    response.headers["Access-Control-Allow-Headers"] = "Content-Type"
+    response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
+    return response
+
 sessions: dict[str, TrainingSession] = {}
 sessions_lock = threading.Lock()
 pose_lock = threading.Lock()

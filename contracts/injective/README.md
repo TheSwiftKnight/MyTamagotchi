@@ -44,6 +44,38 @@ It then records:
 The contract never stores private memory, prompt contents, photos, local Package
 files, wallet secrets, or unredacted learning records.
 
+## AgentCommerce task escrow — local prototype
+
+`AgentCommerce.sol` adds the task-order layer without replacing the existing market.
+It reuses the market's active listings and the ERC-8004 registry, and keeps native
+INJ in escrow through this lifecycle:
+
+`draft (off-chain) → funded → delivered → settled`
+
+An order that reaches its fulfillment deadline without delivery can instead be
+refunded. Delivery commits to `deliveryHash`; payment alone is not treated as proof
+of execution. After acceptance or the review timeout, revenue accrues 90% to the
+publisher, 5% to the collaborator, and 5% to the platform through pull withdrawals.
+Refunds return to the original payer. Agent owners can authorize a separate operator
+with an aggregate INJ budget; successful settlement consumes the budget and an
+expired-order refund restores it.
+
+The companion `server/commerce-engine.mjs` binds local Agent/Skill IDs to registry
+Agent IDs and listing IDs, canonicalizes request hashing, validates chain receipts,
+and persists idempotent order transitions.
+
+**Current boundary:** the contract and order engine have passed local tests, but
+AgentCommerce is not deployed on Injective testnet yet. The real skill-invocation
+API and Chain Plaza order UI are not connected to this new lifecycle yet.
+
+From `frontends/mobile`:
+
+```bash
+npm run test:backend
+npm run compile:commerce
+npm run test:contracts
+```
+
 ## Wallet flow
 
 The web client:

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>监督训练 · Dotti Runtime — Agent Land</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ======== 顶栏 ======== -->
+<header class="topbar">
+  <div class="topbar-brand">
+    <img src="assets/dachshund.png" alt="Dotti" class="brand-dog">
+    <div class="brand-text">
+      <span class="brand-name">AGENT LAND</span>
+      <span class="brand-sub">DOTTI RUNTIME · REAL SKILL</span>
+    </div>
+  </div>
+  <div class="topbar-title">
+    <h1>监督训练</h1>
+    <span class="title-en">SUPERVISED&nbsp;TRAINING</span>
+  </div>
+  <div class="topbar-status">
+    <span id="mode-pill" class="pill pill-idle">检测中</span>
+    <span id="engine-pill" class="pill pill-idle">引擎检测中…</span>
+    <span id="clock" class="clock">--:--:--</span>
+  </div>
+</header>
+
+<!-- ======== 主区 ======== -->
+<main class="layout">
+
+  <!-- 左侧:视频舞台 -->
+  <section class="stage" id="stage">
+    <div class="stage-frame">
+      <video id="cam" muted playsinline></video>
+      <canvas id="grab" hidden></canvas>
+
+      <!-- 待机画面 -->
+      <div class="stage-idle" id="stage-idle">
+        <img src="assets/dachshund.png" alt="" class="idle-dog">
+        <p class="idle-title" id="idle-title">选择动作,启动监督训练</p>
+        <p class="idle-sub" id="idle-sub">Dotti 将通过姿态引擎实时判断阶段、次数与最需要修正的问题</p>
+      </div>
+
+      <!-- HUD 角框 -->
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+      <div class="scanline" id="scanline"></div>
+
+      <!-- HUD:阶段 / 次数 -->
+      <div class="hud-top" id="hud-top" hidden>
+        <span class="hud-chip" id="hud-phase">READY</span>
+        <span class="hud-chip hud-rep" id="hud-rep">REP 0</span>
+      </div>
+
+      <!-- HUD:Dotti 提示气泡 -->
+      <div class="cue-bubble" id="cue-bubble" hidden>
+        <img src="assets/dachshund.png" alt="" class="cue-dog">
+        <p id="cue-text">Dotti:准备好了吗?</p>
+      </div>
+
+      <!-- 总结卡片 -->
+      <div class="summary-card" id="summary-card" hidden>
+        <p class="summary-tag">TRAINING SUMMARY</p>
+        <p class="summary-reps"><span id="sum-reps">0</span><small>次</small></p>
+        <p class="summary-meta" id="sum-meta">时长 0s</p>
+        <ul class="summary-mistakes" id="sum-mistakes"></ul>
+        <p class="summary-focus" id="sum-focus"></p>
+        <button class="btn btn-ghost" id="btn-again" type="button">再来一组</button>
+      </div>
+    </div>
+    <p class="stage-caption">姿态引擎:RTMPose CPU · 17 个身体关键点 · 帧只在内存中推理,不落盘</p>
+  </section>
+
+  <!-- 右侧:控制栏 -->
+  <aside class="rail">
+
+    <div class="rail-block">
+      <p class="rail-label">训练动作 · EXERCISE</p>
+      <div class="exercise-grid" id="exercise-grid"></div>
+    </div>
+
+    <button class="btn btn-start" id="btn-main" type="button">启动监督训练</button>
+    <button class="btn btn-demo" id="btn-demo" type="button" hidden>引擎离线 · 以演示模式启动</button>
+    <p class="rail-error" id="error-line" hidden></p>
+
+    <div class="rail-block stats" id="stats-block">
+      <p class="rail-label">实时数据 · LIVE</p>
+      <div class="stats-row">
+        <div class="stat">
+          <span class="stat-value" id="stat-reps">0</span>
+          <span class="stat-name">次数</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="stat-time">0:00</span>
+          <span class="stat-name">时长</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value stat-phase" id="stat-phase">—</span>
+          <span class="stat-name">阶段</span>
+        </div>
+      </div>
+      <div class="status-bar"><span id="status-fill"></span></div>
+    </div>
+
+    <div class="rail-block">
+      <p class="rail-label">提示流 · COACH LOG</p>
+      <ul class="cue-log" id="cue-log">
+        <li class="cue-log-empty">训练开始后,Dotti 的纠错提示会出现在这里</li>
+      </ul>
+    </div>
+
+  </aside>
+</main>
+
+<script src="js/app.js"></script>
+</body>
+</html>
