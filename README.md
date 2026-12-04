@@ -46,13 +46,13 @@ Tuya T5AI-Board（3.5″ LCD）· LVGL 原生固件。源码在 `ville_native/`�
 
 ## 共享后端
 
-三端和 AgentLand 交易所的技能商品共用这一个后端。详细步骤（配置 `.env`、后台运行、停止、世界循环的开关和花费、常见问题）见 **[backend/启动教程.md](backend/启动教程.md)**。
+三端共用这一个后端。
 ```bash
 cd backend
-python3 -m venv .venv && .venv/bin/python3 -m pip install -r requirements.txt
-.venv/bin/python3 -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/uvicorn app.main:app --port 8000
 ```
-后端的世界演化引擎在 `backend/app/world.py`（`/api/world`、`/api/world/tick`，世界状态为 running 时每 50 秒自动推进一轮，每轮调一次大模型）。`contracts/` 保留为大屏/硬件端「世界互访」的接口契约（设计参考）。
+后端的世界演化引擎在 `backend/app/world.py`（`/api/world`、`/api/world/tick`，启动后每 45s 自动 tick）。`contracts/` 保留为大屏/硬件端「世界互访」的接口契约（设计参考）。
 
 ## 说明
 
